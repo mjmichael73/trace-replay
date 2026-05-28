@@ -10,6 +10,7 @@ import (
 // ReplayResult captures the outcome of replaying an interaction.
 type ReplayResult struct {
 	InteractionID string
+	Protocol      string
 	Success       bool
 	Latency       time.Duration
 	StatusCode    int

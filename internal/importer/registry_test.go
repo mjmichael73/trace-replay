@@ -35,3 +35,11 @@ func TestRegistryGetMissing(t *testing.T) {
 		t.Fatal("expected error for missing importer")
 	}
 }
+
+func TestRegistryNames(t *testing.T) {
+	r := DefaultRegistry()
+	names := r.Names()
+	if len(names) < 2 {
+		t.Fatalf("expected at least 2 importers, got %d", len(names))
+	}
+}

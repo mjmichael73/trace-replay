@@ -29,4 +29,23 @@ func TestRegistry(t *testing.T) {
 	if err != nil || !result.Success {
 		t.Fatal("expected successful replay")
 	}
+	names := r.Names()
+	if len(names) != 1 {
+		t.Fatalf("expected 1 name, got %d", len(names))
+	}
+}
+
+func TestRegistryDuplicate(t *testing.T) {
+	r := NewRegistry()
+	_ = r.Register(&stubAdapter{name: "http"})
+	if err := r.Register(&stubAdapter{name: "http"}); err == nil {
+		t.Fatal("expected duplicate error")
+	}
+}
+
+func TestRegistryGetMissing(t *testing.T) {
+	r := NewRegistry()
+	if _, err := r.Get("missing"); err == nil {
+		t.Fatal("expected error")
+	}
 }

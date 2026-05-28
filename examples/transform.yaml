@@ -1,0 +1,12 @@
+rewrite:
+  endpoint:
+    from: prod.company.com
+    to: staging.company.com
+headers:
+  remove:
+    - Authorization
+  add:
+    X-Test: "true"
+replace:
+  - path: $.customer.email
+    value: test@example.com

@@ -1,0 +1,2 @@
+{"id":"http-1","timestamp":"2026-01-15T10:00:00Z","protocol":"http","service":"api.example.com","operation":"GET /users","request":{"headers":{"Accept":"application/json"},"attributes":{"method":"GET","url":"https://api.example.com/users"}}}
+{"id":"gql-1","timestamp":"2026-01-15T10:01:00Z","protocol":"graphql","service":"api.example.com","operation":"GetUser","request":{"body":"{\"query\":\"query GetUser { user { id } }\",\"operationName\":\"GetUser\"}","attributes":{"url":"https://api.example.com/graphql"}}}

@@ -80,6 +80,7 @@ func (s *Scheduler) replayOne(ctx context.Context, i interaction.Interaction) ad
 	if err != nil {
 		return adapter.ReplayResult{
 			InteractionID: i.ID,
+			Protocol:      i.Protocol,
 			Success:       false,
 			Error:         err.Error(),
 		}
@@ -88,6 +89,7 @@ func (s *Scheduler) replayOne(ctx context.Context, i interaction.Interaction) ad
 	if err != nil && result.Error == "" {
 		result.Error = err.Error()
 	}
+	result.Protocol = i.Protocol
 	return result
 }
 

@@ -2,6 +2,7 @@ package transform
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/tidwall/sjson"
 	"github.com/traffic-dev/traffic/pkg/interaction"
@@ -26,9 +27,8 @@ func (t *PayloadReplaceTransform) Apply(i interaction.Interaction) (interaction.
 	body := string(out.Request.Body)
 	for _, rule := range t.Rules {
 		path := rule.Path
-		if !stringsHasPrefix(path, "$") {
-			path = "$." + path
-		}
+		path = strings.TrimPrefix(path, "$.")
+		path = strings.TrimPrefix(path, "$")
 		updated, err := sjson.Set(body, path, rule.Value)
 		if err != nil {
 			return out, fmt.Errorf("replace path %s: %w", rule.Path, err)
@@ -37,8 +37,4 @@ func (t *PayloadReplaceTransform) Apply(i interaction.Interaction) (interaction.
 	}
 	out.Request.Body = []byte(body)
 	return out, nil
-}
-
-func stringsHasPrefix(s, prefix string) bool {
-	return len(s) >= len(prefix) && s[:len(prefix)] == prefix
 }

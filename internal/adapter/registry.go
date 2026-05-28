@@ -33,7 +33,7 @@ func (r *Registry) Register(a ProtocolAdapter) error {
 // Get returns an adapter by protocol name.
 func (r *Registry) Get(name string) (ProtocolAdapter, error) {
 	r.mu.RLock()
-	defer r.mu.Unlock()
+	defer r.mu.RUnlock()
 	a, ok := r.adapters[name]
 	if !ok {
 		return nil, fmt.Errorf("adapter %q not found", name)
