@@ -110,7 +110,7 @@ See [Developer Guide](docs/DEVELOPER.md) for extending importers and adapters.
 
 ## Releases
 
-Pre-built binaries for Linux, macOS, and Windows (`amd64` and `arm64`) are published on [GitHub Releases](https://github.com/traffic-dev/trace-replay/releases).
+Pre-built binaries for Linux, macOS, and Windows (`amd64` and `arm64`) are published on [GitHub Releases](https://github.com/mjmichael73/trace-replay/releases).
 
 ```bash
 # Tag and push to trigger the release workflow
