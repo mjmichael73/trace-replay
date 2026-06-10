@@ -7,8 +7,8 @@ import (
 )
 
 func TestMainBinary(t *testing.T) {
-	if os.Getenv("TRAFFIC_INTEGRATION") != "1" {
-		t.Skip("set TRAFFIC_INTEGRATION=1 to run")
+	if os.Getenv("TRACE_REPLAY_INTEGRATION") != "1" {
+		t.Skip("set TRACE_REPLAY_INTEGRATION=1 to run")
 	}
 	out, err := exec.Command("go", "run", ".").CombinedOutput()
 	if err != nil {

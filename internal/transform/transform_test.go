@@ -3,7 +3,7 @@ package transform
 import (
 	"testing"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 func TestEndpointRewrite(t *testing.T) {

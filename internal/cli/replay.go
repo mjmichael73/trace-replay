@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"os"
 	"github.com/spf13/cobra"
-	"github.com/traffic-dev/traffic/internal/adapter"
-	graphqladapter "github.com/traffic-dev/traffic/internal/adapter/graphql"
-	httpadapter "github.com/traffic-dev/traffic/internal/adapter/http"
-	"github.com/traffic-dev/traffic/internal/observability"
-	"github.com/traffic-dev/traffic/internal/replay"
-	"github.com/traffic-dev/traffic/internal/transform"
+	"github.com/traffic-dev/trace-replay/internal/adapter"
+	graphqladapter "github.com/traffic-dev/trace-replay/internal/adapter/graphql"
+	httpadapter "github.com/traffic-dev/trace-replay/internal/adapter/http"
+	"github.com/traffic-dev/trace-replay/internal/observability"
+	"github.com/traffic-dev/trace-replay/internal/replay"
+	"github.com/traffic-dev/trace-replay/internal/transform"
 )
 
 func newReplayCmd() *cobra.Command {

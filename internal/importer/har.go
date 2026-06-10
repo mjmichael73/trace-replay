@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 // HAR imports HTTP Archive format files.

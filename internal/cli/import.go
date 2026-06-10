@@ -6,9 +6,9 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
-	"github.com/traffic-dev/traffic/internal/importer"
-	"github.com/traffic-dev/traffic/internal/observability"
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/internal/importer"
+	"github.com/traffic-dev/trace-replay/internal/observability"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 func newImportCmd() *cobra.Command {

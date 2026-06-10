@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 func TestReplayCmd(t *testing.T) {

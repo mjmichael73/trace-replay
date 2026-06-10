@@ -4,10 +4,10 @@ import (
 	"context"
 	"io"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
-// NDJSON imports native Traffic NDJSON interaction files.
+// NDJSON imports native trace-replay NDJSON interaction files.
 type NDJSON struct{}
 
 // NewNDJSON creates an NDJSON importer.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 // Importer converts external formats into canonical interaction streams.

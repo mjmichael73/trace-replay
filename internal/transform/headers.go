@@ -1,7 +1,7 @@
 package transform
 
 import (
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 // HeaderTransform adds and removes request headers.

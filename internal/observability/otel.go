@@ -12,7 +12,7 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
-const instrumentationName = "github.com/traffic-dev/traffic"
+const instrumentationName = "github.com/traffic-dev/trace-replay"
 
 // Provider bundles OpenTelemetry tracing and metrics.
 type Provider struct {
@@ -39,32 +39,32 @@ func Init() (*Provider, error) {
 	meter := provider.Meter(instrumentationName)
 	tracer := otel.Tracer(instrumentationName)
 
-	replayTotal, err := meter.Int64Counter("traffic.replay.total",
+	replayTotal, err := meter.Int64Counter("trace_replay.replay.total",
 		metric.WithDescription("Total replay attempts"))
 	if err != nil {
 		return nil, err
 	}
-	replaySuccess, err := meter.Int64Counter("traffic.replay.success",
+	replaySuccess, err := meter.Int64Counter("trace_replay.replay.success",
 		metric.WithDescription("Successful replays"))
 	if err != nil {
 		return nil, err
 	}
-	replayFailed, err := meter.Int64Counter("traffic.replay.failed",
+	replayFailed, err := meter.Int64Counter("trace_replay.replay.failed",
 		metric.WithDescription("Failed replays"))
 	if err != nil {
 		return nil, err
 	}
-	replayLatency, err := meter.Float64Histogram("traffic.replay.latency_ms",
+	replayLatency, err := meter.Float64Histogram("trace_replay.replay.latency_ms",
 		metric.WithDescription("Replay latency in milliseconds"))
 	if err != nil {
 		return nil, err
 	}
-	importTotal, err := meter.Int64Counter("traffic.import.total",
+	importTotal, err := meter.Int64Counter("trace_replay.import.total",
 		metric.WithDescription("Total imported interactions"))
 	if err != nil {
 		return nil, err
 	}
-	pipelineActive, err := meter.Int64UpDownCounter("traffic.pipeline.active",
+	pipelineActive, err := meter.Int64UpDownCounter("trace_replay.pipeline.active",
 		metric.WithDescription("Active pipeline operations"))
 	if err != nil {
 		return nil, err

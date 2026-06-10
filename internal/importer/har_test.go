@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 const sampleHAR = `{

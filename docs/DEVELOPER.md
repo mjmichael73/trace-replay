@@ -2,7 +2,7 @@
 
 ## Architecture
 
-Traffic processes interactions through a streaming pipeline:
+trace-replay processes interactions through a streaming pipeline:
 
 ```
 Importers → Interaction Stream → Transform Pipeline → Replay Scheduler → Protocol Adapter
@@ -18,12 +18,23 @@ Core packages:
 | `internal/transform` | Composable transformation middleware |
 | `internal/replay` | Filtering, scheduling, and engine orchestration |
 | `internal/observability` | OpenTelemetry tracing and Prometheus metrics |
-| `internal/cli` | CLI commands |
+| `internal/cli` | `trace-replay` CLI commands |
+
+## CLI
+
+The binary and root command name is `trace-replay` (see `internal/cli/name.go`).
+
+```bash
+trace-replay import <importer> <file>
+trace-replay replay --input <file> --target <url> [flags]
+trace-replay validate <file>
+trace-replay version
+```
 
 ## Building
 
 ```bash
-go build -o traffic ./cmd/traffic
+go build -o trace-replay ./cmd/trace-replay
 ```
 
 ## Running Tests
@@ -66,14 +77,14 @@ replace:
 
 ## Observability
 
-Traffic exposes OpenTelemetry metrics:
+trace-replay exposes OpenTelemetry metrics:
 
-- `traffic.replay.total`
-- `traffic.replay.success`
-- `traffic.replay.failed`
-- `traffic.replay.latency_ms`
-- `traffic.import.total`
-- `traffic.pipeline.active`
+- `trace_replay.replay.total`
+- `trace_replay.replay.success`
+- `trace_replay.replay.failed`
+- `trace_replay.replay.latency_ms`
+- `trace_replay.import.total`
+- `trace_replay.pipeline.active`
 
 Prometheus export is initialized via `observability.Init()`.
 

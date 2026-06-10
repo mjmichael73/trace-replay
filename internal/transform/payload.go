@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/tidwall/sjson"
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 // PayloadReplaceTransform mutates JSON payload bodies at configured paths.

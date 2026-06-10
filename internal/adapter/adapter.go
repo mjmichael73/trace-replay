@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 // ReplayResult captures the outcome of replaying an interaction.

@@ -1,4 +1,5 @@
 # Binaries
+/trace-replay
 /traffic
 /bin/
 *.exe

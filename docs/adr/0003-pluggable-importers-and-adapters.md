@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Traffic must support many import sources and replay targets without coupling core logic to specific implementations.
+trace-replay must support many import sources and replay targets without coupling core logic to specific implementations.
 
 ## Decision
 

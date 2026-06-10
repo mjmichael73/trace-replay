@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 type stubAdapter struct {

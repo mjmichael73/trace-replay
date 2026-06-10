@@ -46,6 +46,28 @@ func TestInteractionClone(t *testing.T) {
 	}
 }
 
+func TestPayloadJSONStringBody(t *testing.T) {
+	line := []byte(`{"headers":{"Accept":"json"},"body":"{\"query\":\"GetUser\"}","attributes":{"url":"/graphql"}}`)
+	var p Payload
+	if err := json.Unmarshal(line, &p); err != nil {
+		t.Fatal(err)
+	}
+	if string(p.Body) != `{"query":"GetUser"}` {
+		t.Fatalf("unexpected body: %s", p.Body)
+	}
+	encoded, err := json.Marshal(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var round Payload
+	if err := json.Unmarshal(encoded, &round); err != nil {
+		t.Fatal(err)
+	}
+	if string(round.Body) != string(p.Body) {
+		t.Fatalf("round-trip failed: %s", round.Body)
+	}
+}
+
 func TestMarshalNDJSON(t *testing.T) {
 	i := Interaction{
 		ID:        "x",

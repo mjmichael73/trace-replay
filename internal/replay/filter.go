@@ -3,7 +3,7 @@ package replay
 import (
 	"strings"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 // Filter selects interactions matching criteria.

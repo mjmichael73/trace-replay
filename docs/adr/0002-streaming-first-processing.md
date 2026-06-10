@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Traffic must process millions of interactions with bounded memory. Loading entire datasets into memory is unacceptable for production workloads.
+trace-replay must process millions of interactions with bounded memory. Loading entire datasets into memory is unacceptable for production workloads.
 
 ## Decision
 

@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Traffic must support multiple protocols (HTTP, GraphQL, gRPC, Kafka, WebSocket, etc.) without redesigning the core architecture for each new protocol.
+trace-replay must support multiple protocols (HTTP, GraphQL, gRPC, Kafka, WebSocket, etc.) without redesigning the core architecture for each new protocol.
 
 ## Decision
 

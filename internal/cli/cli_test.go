@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 func TestVersionCmd(t *testing.T) {
@@ -18,7 +18,7 @@ func TestVersionCmd(t *testing.T) {
 	if err := root.Execute(); err != nil {
 		t.Fatal(err)
 	}
-	if !contains(buf.String(), "traffic") {
+	if !contains(buf.String(), CommandName) {
 		t.Fatalf("expected version output, got %s", buf.String())
 	}
 }

@@ -10,12 +10,12 @@ import (
 // Version is set at build time.
 var Version = "dev"
 
-// NewRoot creates the traffic CLI root command.
+// NewRoot creates the trace-replay CLI root command.
 func NewRoot() *cobra.Command {
 	root := &cobra.Command{
-		Use:   "traffic",
+		Use:   CommandName,
 		Short: "Interaction capture, import, transformation, replay, and analysis",
-		Long:  "Traffic is a protocol-agnostic interaction engineering platform.",
+		Long:  CommandName + " is a protocol-agnostic interaction engineering platform.",
 	}
 
 	root.AddCommand(newImportCmd())

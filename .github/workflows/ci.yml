@@ -20,7 +20,7 @@ jobs:
         run: go mod download
 
       - name: Build
-        run: go build -o traffic ./cmd/traffic
+        run: go build -o trace-replay ./cmd/trace-replay
 
       - name: Test
         run: go test -race -coverprofile=coverage.out ./...

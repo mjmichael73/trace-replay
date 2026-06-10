@@ -4,9 +4,9 @@ import (
 	"context"
 	"io"
 
-	"github.com/traffic-dev/traffic/internal/adapter"
-	"github.com/traffic-dev/traffic/internal/transform"
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/internal/adapter"
+	"github.com/traffic-dev/trace-replay/internal/transform"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 // Engine orchestrates filtering, transformation, and replay.

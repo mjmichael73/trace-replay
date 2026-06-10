@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/traffic-dev/traffic/internal/adapter"
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/internal/adapter"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 type mockAdapter struct{}

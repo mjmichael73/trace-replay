@@ -3,7 +3,7 @@ package transform
 import (
 	"strings"
 
-	"github.com/traffic-dev/traffic/pkg/interaction"
+	"github.com/traffic-dev/trace-replay/pkg/interaction"
 )
 
 // EndpointRewriteTransform rewrites URLs and hosts in interaction attributes.

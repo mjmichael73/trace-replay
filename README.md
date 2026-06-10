@@ -1,8 +1,8 @@
-# Traffic
+# trace-replay
 
-Traffic is a protocol-agnostic interaction engineering platform for capture, import, transformation, replay, and analysis.
+trace-replay is a protocol-agnostic interaction engineering platform for capture, import, transformation, replay, and analysis.
 
-Traffic is not a load-testing tool or a log parser — it is an **Interaction Engineering Platform** where replay is one capability among capture, transform, analyze, and compare.
+It is not a load-testing tool or a log parser — it is an **Interaction Engineering Platform** where replay is one capability among capture, transform, analyze, and compare.
 
 ## Workflow
 
@@ -23,31 +23,31 @@ Capture / Import → Interaction Model → Transform → Replay → Analyze → 
 
 ```bash
 # Build
-go build -o traffic ./cmd/traffic
+go build -o trace-replay ./cmd/trace-replay
 
 # Import interactions from NDJSON
-traffic import ndjson interactions.ndjson > output.ndjson
+trace-replay import ndjson interactions.ndjson > output.ndjson
 
 # Import from HAR
-traffic import har session.har > output.ndjson
+trace-replay import har session.har > output.ndjson
 
 # Validate interaction file
-traffic validate interactions.ndjson
+trace-replay validate interactions.ndjson
 
 # Replay against a target
-traffic replay \
+trace-replay replay \
   --input interactions.ndjson \
   --target https://staging.example.com \
   --concurrency 8
 
 # Replay with transforms
-traffic replay \
+trace-replay replay \
   --input interactions.ndjson \
   --target https://staging.example.com \
   --transform examples/transform.yaml
 
 # Filter replay
-traffic replay \
+trace-replay replay \
   --input interactions.ndjson \
   --target https://staging.example.com \
   --protocol http \
@@ -92,12 +92,12 @@ replace:
 
 | Metric | Description |
 |--------|-------------|
-| `traffic.replay.total` | Total replay attempts |
-| `traffic.replay.success` | Successful replays |
-| `traffic.replay.failed` | Failed replays |
-| `traffic.replay.latency_ms` | Replay latency |
-| `traffic.import.total` | Imported interactions |
-| `traffic.pipeline.active` | Active pipeline operations |
+| `trace_replay.replay.total` | Total replay attempts |
+| `trace_replay.replay.success` | Successful replays |
+| `trace_replay.replay.failed` | Failed replays |
+| `trace_replay.replay.latency_ms` | Replay latency |
+| `trace_replay.import.total` | Imported interactions |
+| `trace_replay.pipeline.active` | Active pipeline operations |
 
 ## Development
 

@@ -1,4 +1,4 @@
-module github.com/traffic-dev/traffic
+module github.com/traffic-dev/trace-replay
 
 go 1.22
 

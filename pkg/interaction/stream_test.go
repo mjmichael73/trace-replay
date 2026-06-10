@@ -59,6 +59,26 @@ func fmtID(n int) string {
 	return string(rune('a' + n))
 }
 
+func TestStreamReaderMultipleLinesWithJSONBody(t *testing.T) {
+	input := `{"id":"1","timestamp":"2026-01-15T10:00:00Z","protocol":"http","request":{}}
+{"id":"2","timestamp":"2026-01-15T10:01:00Z","protocol":"graphql","request":{"body":"{\"query\":\"GetUser\"}"}}`
+	r := NewStreamReader(bytes.NewReader([]byte(input)))
+	first, err := r.Read()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if first.ID != "1" {
+		t.Fatalf("expected id 1, got %s", first.ID)
+	}
+	second, err := r.Read()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if second.ID != "2" {
+		t.Fatalf("expected id 2, got %s", second.ID)
+	}
+}
+
 func TestStreamReaderEOF(t *testing.T) {
 	r := NewStreamReader(bytes.NewReader(nil))
 	_, err := r.Read()

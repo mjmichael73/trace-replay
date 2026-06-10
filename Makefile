@@ -1,7 +1,7 @@
 .PHONY: build test bench coverage lint clean
 
 build:
-	go build -o traffic ./cmd/traffic
+	go build -o trace-replay ./cmd/trace-replay
 
 test:
 	go test -race ./...
@@ -17,4 +17,4 @@ lint:
 	go vet ./...
 
 clean:
-	rm -f traffic coverage.out
+	rm -f trace-replay coverage.out
