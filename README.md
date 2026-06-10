@@ -108,6 +108,55 @@ go test -bench=. ./internal/...
 
 See [Developer Guide](docs/DEVELOPER.md) for extending importers and adapters.
 
+## TODO
+
+Future improvements planned for trace-replay:
+
+### Importers
+
+- [ ] Nginx access log importer (document body limitations)
+- [ ] Envoy log importer
+- [ ] OpenTelemetry trace importer (HTTP, GraphQL, gRPC spans)
+- [ ] Jaeger trace importer
+- [ ] Kong, APISIX, AWS API Gateway, Cloudflare exporters
+- [ ] Elastic, Datadog, and New Relic export formats
+- [ ] Custom user-defined importer plugin loading
+
+### Protocol adapters
+
+- [ ] gRPC adapter (unary RPCs; design for streaming)
+- [ ] WebSocket adapter (message and session replay with timing)
+- [ ] Kafka, NATS, RabbitMQ, MQTT, and Redis Streams adapters
+
+### CLI commands
+
+- [ ] `trace-replay capture` — HTTP, GraphQL, and gRPC proxy capture
+- [ ] `trace-replay analyze` — protocol distribution, latency, operation frequency, service dependencies
+- [ ] `trace-replay diff` — response, latency, status, and payload comparison with regression reports
+
+### Transform & anonymization
+
+- [ ] Protocol-specific anonymizer plugins (HTTP JSON paths, GraphQL variables, gRPC fields)
+- [ ] Additional transform types (sampling, deduplication, time shifting)
+
+### Replay engine
+
+- [ ] Backpressure and error propagation through the interaction stream
+- [ ] Replay result export (NDJSON) for downstream analysis
+- [ ] Session-aware replay for multi-step interaction sequences
+
+### Observability & operations
+
+- [ ] Prometheus metrics HTTP endpoint for scraping
+- [ ] Structured logging with correlation to interaction IDs
+- [ ] Pipeline stage metrics (import, transform, schedule latency)
+
+### Quality & ecosystem
+
+- [ ] Increase test coverage for adapter and CLI packages
+- [ ] End-to-end integration test suite with docker-compose fixtures
+- [ ] Published releases and install via `go install`
+
 ## License
 
 Apache 2.0
