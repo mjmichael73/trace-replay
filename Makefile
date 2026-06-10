@@ -1,7 +1,10 @@
-.PHONY: build test bench coverage lint clean
+.PHONY: build test bench coverage lint clean release-build
+
+VERSION ?= dev
+LDFLAGS := -s -w -X github.com/traffic-dev/trace-replay/internal/cli.Version=$(VERSION)
 
 build:
-	go build -o trace-replay ./cmd/trace-replay
+	go build -ldflags "$(LDFLAGS)" -o trace-replay ./cmd/trace-replay
 
 test:
 	go test -race ./...
@@ -17,4 +20,7 @@ lint:
 	go vet ./...
 
 clean:
-	rm -f trace-replay coverage.out
+	rm -rf trace-replay coverage.out dist
+
+release-build:
+	VERSION=$(VERSION) ./scripts/build-release.sh

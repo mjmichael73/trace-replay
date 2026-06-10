@@ -2,6 +2,7 @@
 /trace-replay
 /traffic
 /bin/
+/dist/
 *.exe
 
 # Test

@@ -93,3 +93,26 @@ Prometheus export is initialized via `observability.Init()`.
 - Importers must stream; avoid loading full datasets except where the format requires it (HAR).
 - Use bounded concurrency via `--concurrency`.
 - Apply rate limits via `--rate` for controlled replay.
+
+## Releasing
+
+Cross-platform binaries are built via `scripts/build-release.sh` for:
+
+- Linux (`amd64`, `arm64`)
+- macOS (`amd64`, `arm64`)
+- Windows (`amd64`, `arm64`)
+
+Local release build:
+
+```bash
+make release-build VERSION=v0.1.0
+```
+
+Publishing to GitHub Releases (push a version tag):
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The [release workflow](.github/workflows/release.yml) builds archives, checksums, and uploads assets to the GitHub Release for that tag.
