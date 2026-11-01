@@ -124,7 +124,7 @@ Future improvements planned for trace-replay:
 
 ### Importers
 
-- [ ] Nginx access log importer (document body limitations)
+- [x] Nginx access log importer (document body limitations)
 - [ ] Envoy log importer
 - [ ] OpenTelemetry trace importer (HTTP, GraphQL, gRPC spans)
 - [ ] Jaeger trace importer

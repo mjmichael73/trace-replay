@@ -13,7 +13,7 @@ Core packages:
 | Package | Purpose |
 |---------|---------|
 | `pkg/interaction` | Canonical interaction model and NDJSON streaming |
-| `internal/importer` | Pluggable importers (NDJSON, HAR) |
+| `internal/importer` | Pluggable importers (NDJSON, HAR, nginx) |
 | `internal/adapter` | Protocol adapters (HTTP, GraphQL) |
 | `internal/transform` | Composable transformation middleware |
 | `internal/replay` | Filtering, scheduling, and engine orchestration |
@@ -93,6 +93,25 @@ Prometheus export is initialized via `observability.Init()`.
 - Importers must stream; avoid loading full datasets except where the format requires it (HAR).
 - Use bounded concurrency via `--concurrency`.
 - Apply rate limits via `--rate` for controlled replay.
+
+## Importer Notes
+
+### nginx access logs
+
+The `nginx` importer streams the standard `common` and `combined` access log
+formats line by line:
+
+```bash
+trace-replay import nginx access.log > output.ndjson
+```
+
+Body limitations: nginx access logs record only request metadata (method,
+URI, protocol, status, body size, and — in the combined format — referer and
+user-agent). They contain no request or response bodies. Imported interactions
+therefore have empty request/response bodies; the response payload exposes only
+`status` and `body_bytes` attributes. Capture bodies via HAR or a capture proxy
+when body-level replay or comparison is required. Malformed lines are skipped
+so a single bad entry never aborts the stream.
 
 ## Releasing
 

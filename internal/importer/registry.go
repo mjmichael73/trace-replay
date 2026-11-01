@@ -57,5 +57,6 @@ func DefaultRegistry() *Registry {
 	r := NewRegistry()
 	_ = r.Register(NewNDJSON())
 	_ = r.Register(NewHAR())
+	_ = r.Register(NewNginx())
 	return r
 }
